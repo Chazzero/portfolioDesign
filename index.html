@@ -1,54 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pruebas</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto:wght@100;900&display=swap"
-        rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabricio Zandonadi, portfolio de diseño</title>
+<meta name="claude:search" content="Portfolio web de un diseñador digital: logos e identidad visual, mockups de remeras, packaging y posteos de Instagram, portadas de discos y collages digitales. Página de una sola columna con galerías por proyecto y visor de imágenes ampliadas. Estilo claro con acentos celeste y violeta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: cabecera con nombre, un bloque por proyecto (texto arriba, galería en columnas), pie con contacto. */
+  :root {
+    --ink: #12213B;
+    --muted: #4A5A72;
+    --bg: #F4F7FC;
+    --card: #FFFFFF;
+    --line: #DCE4F0;
+    --teal: #1FB5C9;
+    --violet: #6C63D9;
+    --grad: linear-gradient(90deg, #1FB5C9, #6C63D9);
+    --display: "Sora", "DejaVu Sans", sans-serif;
+    --body: "DM Sans", "DejaVu Sans", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+  a { color: var(--violet); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-    <H1>Practicas con css y hosting</H1>
-    <h2><span id="colores">colores</span> y <span id="fuentes">fuentes</span></h2>
-    <h3>Color</h3>
-    <p>Los colores se pueden agregar por sistema hexadecimal o por nombre o tag,
-        hay distintos tipos de propiedades para el color como background color o color
-        Hexadecimal <br> un ejemplo seria <span id="hexa">#33922f</span> mientras que tambien se puede poner el nombre
-        del <span id="red">color</span> o tambien se puede poner el <span id="rgb">rgb(175,23,64)</span></p>
 
-    <h3>Fuentes</h3>
-    <p>A la hora de modificar la fuente podemos cambiar el tamaño con la propiedad font-size y aqui podremos encontrar
-        varias formas de poner el tamaño de la letra <br>
-        ya sea con px(pixeles) pt(puntos) como en el word, em(M)que seria la medida de la etiqueta padre que lo contine
-        1em equivale al 100% de la etiqueta padre <br>
-        y por ultimo tenemos el rem que seria el tamaño del primer eslavon de la cadena.. por lo general es la etiqueta
-        html, generalmente se usa el rem</p>
-    <p>Tambien podemos modificar el peso de la fuente con Font-Weight, la fuente puede ser <span
-            id="bolder">pesada(bolder)</span> cuando es mayor a 100 o <span id="lighter">liviana(ligther)</span> cuando
-        es menor a 100 </p>
-    <p>En google font podemos encontrar varias tipografia y adaptarlas a nuestro gusto, luego simplemente copiamos el
-        link y los pegamos en el head del html</p>
-
-    <div id="ca">
-        <p>cuadrado</p>
+<style>
+  .top { height: 8px; background: var(--grad); }
+  .hero { padding: 56px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .kicker { display: inline-block; width: fit-content; background: var(--grad); color: #fff; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 8vw, 76px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  .lead { max-width: 62ch; font-size: 19px; color: var(--muted); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip { font-size: 14px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+  .chip.main { border-color: #9FDCE5; background: #E1F5F8; color: #12687A; font-weight: 500; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; font-size: 15px; }
+  .nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--teal); }
+  .nav a:hover { border-color: var(--violet); }
+</style>
+<header class="hero">
+  <div class="top" style="position:absolute;top:0;left:0;right:0"></div>
+  <div class="wrap">
+    <span class="kicker">Diseño digital</span>
+    <h1>Fabricio Zandonadi</h1>
+    <p class="lead">Diseño logos e identidad visual, piezas gráficas y presentaciones con mockups. Trabajo con Photoshop e Illustrator. Vivo en Gálvez, Santa Fe, Argentina.</p>
+    <div class="tools" aria-label="Herramientas">
+      <span class="chip main">Photoshop</span>
+      <span class="chip main">Illustrator</span>
+      <span class="chip">Canva (nociones)</span>
+      <span class="chip">Figma (nociones)</span>
+      <span class="chip">After Effects (nociones)</span>
+      <span class="chip">Premiere (nociones)</span>
+      <span class="chip">3ds Max (nociones)</span>
     </div>
+    <nav class="nav" aria-label="Proyectos">
+      <a href="#otorii">Otorii Dreams</a>
+      <a href="#natividad">Centro Natividad</a>
+      <a href="#snoo">Snoo Technology</a>
+      <a href="#flores">Flores</a>
+      <a href="#yaco">Proyecto Yaco</a>
+      <a href="#marca">Logos y tarjeta</a>
+      <a href="#collage">Collages</a>
+    </nav>
+  </div>
+</header>
 
-    <div id="pequesdiv">
-        <img src="./assets/peques.jpg" alt="peques">
-        <h1>los peques</h1>
-        <p>los peques</p>
+<style>
+  .proj { padding: 40px 0 8px; border-top: 1px solid var(--line); }
+  .proj .wrap { display: grid; gap: 22px; }
+  .proj-head { display: grid; gap: 8px; max-width: 70ch; }
+  .proj-head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; text-wrap: balance; }
+  .proj-head p { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 13px; padding: 2px 10px; border-radius: 4px; background: #ECEAFB; color: #4C43B5; border: 1px solid #C6C1F2; }
+  .gal { columns: 3 300px; column-gap: 16px; padding-bottom: 32px; }
+  .gal figure { break-inside: avoid; margin: 0 0 16px; }
+  .gal.two { columns: 2 380px; }
+  .gal.one { columns: 1; max-width: 900px; }
+  .gal button { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 0; background: var(--card); overflow: hidden; cursor: zoom-in; }
+  .gal img { display: block; width: 100%; height: auto; transition: transform .25s; }
+  .gal button:hover img { transform: scale(1.02); }
+</style>
+
+<main>
+  <section class="proj" id="otorii">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Otorii Dreams</h2>
+        <p>Logo de un torii sobre un círculo rojo, probado en remera (chico y grande) y en etiqueta de prenda.</p>
+        <div class="tags"><span class="tag">Logo</span><span class="tag">Mockups</span></div>
+      </div>
+      <div class="gal">
+        <figure><button type="button"><img src="img/shirt-b.jpg" alt="Remera blanca con el logo Otorii Dreams grande en el pecho" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/shirt-a.jpg" alt="Remera blanca con el logo Otorii Dreams chico sobre el pecho" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/tag.jpg" alt="Etiqueta de ropa con el logo Otorii Dreams" loading="lazy"></button></figure>
+      </div>
     </div>
-<p>text</p>
+  </section>
 
+  <section class="proj" id="natividad">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Centro Natividad y Alma Floral</h2>
+        <p>Isologo con flor de loto, aplicado a un posteo de Instagram y a botellas.</p>
+        <div class="tags"><span class="tag">Isologo</span><span class="tag">Mockups</span><span class="tag">Instagram</span></div>
+      </div>
+      <div class="gal">
+        <figure><button type="button"><img src="img/ig-lotus.jpg" alt="Manos sosteniendo un celular con el logo de loto en un posteo de Instagram" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/bottle-a.jpg" alt="Botella negra con el logo de loto en rosa" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/bottle-b.jpg" alt="Botella negra con el logo de loto en tamaño chico" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="snoo">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Snoo Technology</h2>
+        <p>Logo con trazo continuo y degradé rosa a celeste, presentado en un posteo de Instagram y en la pantalla de un reloj.</p>
+        <div class="tags"><span class="tag">Logo</span><span class="tag">Mockups</span></div>
+      </div>
+      <div class="gal two">
+        <figure><button type="button"><img src="img/ig-snoo.jpg" alt="Celular con el logo Snoo Technology en un posteo de Instagram" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/watch.jpg" alt="Reloj inteligente con el logo Snoo Technology en la pantalla" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="flores">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Flores, identidad y tarjetas</h2>
+        <p>Isologo MEM con guirnalda floral y una serie de tarjetas de esencias florales, con paleta de colores y tipografía definidas.</p>
+        <div class="tags"><span class="tag">Identidad visual</span><span class="tag">Paleta y tipografía</span><span class="tag">Diseño editorial</span></div>
+      </div>
+      <div class="gal two">
+        <figure><button type="button"><img src="img/mem.jpg" alt="Isologo MEM con una guirnalda de flores sobre fondo negro" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/flores-portada.jpg" alt="Portada con una flor azul y una tarjeta rosa" loading="lazy"></button></figure>
+      </div>
+      <div class="gal one">
+        <figure><button type="button"><img src="img/flores-tarjetas.jpg" alt="Tarjetas de esencias florales con fotos de flores" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/flores-explica.jpg" alt="Explicación del diseño: paleta de colores y tipografías de las tarjetas" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="yaco">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Proyecto Yaco</h2>
+        <p>Arte de tapa para un disco, mostrado en caja de CD y en estuche de Blu-ray.</p>
+        <div class="tags"><span class="tag">Portada</span><span class="tag">Mockups</span></div>
+      </div>
+      <div class="gal two">
+        <figure><button type="button"><img src="img/cd.jpg" alt="Caja de CD abierta con la portada de Proyecto Yaco sobre madera" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/bluray.jpg" alt="Estuche de Blu-ray con la portada de Proyecto Yaco sobre fondo azul" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="marca">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Logos y tarjeta personal</h2>
+        <p>Logo dorado de línea fina con yunque y engranaje (Life Refined) y una tarjeta personal con monograma.</p>
+        <div class="tags"><span class="tag">Logo</span><span class="tag">Tarjeta</span></div>
+      </div>
+      <div class="gal two">
+        <figure><button type="button"><img src="img/life-refined.jpg" alt="Logo Life Refined: yunque dentro de un engranaje, en líneas doradas sobre fondo azul oscuro" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/card-1.jpg" alt="Mano de madera sosteniendo una tarjeta negra con un monograma celeste" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="collage">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2>Collages digitales</h2>
+        <p>Composiciones de foto y texto: Rainy Day, Dandelion y Mimishu, con texturas, efectos de glitch y retoque de imagen.</p>
+        <div class="tags"><span class="tag">Collage</span><span class="tag">Retoque</span></div>
+      </div>
+      <div class="gal">
+        <figure><button type="button"><img src="img/rainy.jpg" alt="Collage Rainy Day con un perro blanco, una brújula y una planta" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/dandelion.jpg" alt="Collage Dandelion con un diente de león y formas doradas" loading="lazy"></button></figure>
+        <figure><button type="button"><img src="img/mimishu.jpg" alt="Collage Mimishu con fotos de un gato y efecto glitch" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+  footer { background: var(--ink); color: #E9EEF8; padding: 44px 0 52px; margin-top: 24px; }
+  footer .wrap { display: grid; gap: 14px; }
+  footer h2 { font-family: var(--display); font-size: clamp(24px, 4vw, 32px); }
+  footer a { color: #8FE3EF; }
+  footer .mail { font-family: var(--display); font-size: 20px; overflow-wrap: anywhere; }
+  footer .small { color: #AEBBD3; font-size: 15px; }
+  .bar2 { height: 8px; background: var(--grad); }
+</style>
+<footer>
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p class="mail">chari230893@gmail.com</p>
+    <p><a href="https://www.linkedin.com/in/fabricio-zandonadi-085680108">linkedin.com/in/fabricio-zandonadi-085680108</a></p>
+    <p><a href="https://github.com/Chazzero">github.com/Chazzero</a></p>
+    <p class="small">Gálvez, Santa Fe, Argentina</p>
+  </div>
+</footer>
+<div class="bar2"></div>
+
+<style>
+  .lb { position: fixed; inset: 0; background: rgba(12,20,36,.92); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 26px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
+  .lb button:hover { background: rgba(255,255,255,.3); }
+  .lb .x { top: 16px; right: 16px; }
+  .lb .p { left: 16px; top: 50%; margin-top: -24px; }
+  .lb .n { right: 16px; top: 50%; margin-top: -24px; }
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="x" id="lbx" type="button" aria-label="Cerrar">×</button>
+  <button class="p" id="lbp" type="button" aria-label="Anterior">‹</button>
+  <img id="lbi" alt="">
+  <button class="n" id="lbn" type="button" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.gal img'));
+  var lb = document.getElementById('lb'), li = document.getElementById('lbi'), cur = 0;
+  function show(i) { cur = (i + imgs.length) % imgs.length; li.src = imgs[cur].src; li.alt = imgs[cur].alt; lb.classList.add('open'); }
+  function hide() { lb.classList.remove('open'); li.removeAttribute('src'); }
+  imgs.forEach(function (im, i) { im.parentNode.addEventListener('click', function () { show(i); }); });
+  document.getElementById('lbx').addEventListener('click', hide);
+  document.getElementById('lbp').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lbn').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') hide();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
 </body>
-
 </html>
